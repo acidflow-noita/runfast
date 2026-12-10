@@ -1,4 +1,12 @@
 {
+    "type": "module",
+    "scripts": {
+        "build:private-guide": "node scripts/build-private-guide.mjs",
+        "test:private-guide": "node --test tests/private-guide.test.mjs",
+        "test:purge": "node --test tests/private-guide.test.mjs tests/purge-api.test.mjs tests/purge-auth.test.mjs tests/purge-overlay.test.mjs tests/purge-isolation.test.mjs",
+        "check": "tsc --noEmit --allowImportingTsExtensions",
+        "preview:private-guide": "node scripts/preview-private-guide.mjs"
+    },
     "devDependencies": {
         "@cloudflare/workers-types": "^4.20260627.1",
         "esbuild": "^0.28.1",

@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cvnka-emote-purge",
+  "main": "src/purge-worker.ts",
+  "compatibility_date": "2026-01-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "PURGE_API_ENABLED": "true"
+  },
+  "secrets_store_secrets": [{
+    "binding": "SEVENTV_JWT",
+    "store_id": "291b9519666945a1a56adbb686c62d76",
+    "secret_name": "TYPING_BOT_7TV_TOKEN"
+  }],
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "cvnka-purge-db",
+    "database_id": "00000000-0000-0000-0000-000000000000"
+  }],
+  "unsafe": {"bindings": [{
+    "name": "CB_RATELIMIT",
+    "type": "ratelimit",
+    "namespace_id": "1002",
+    "simple": {"limit": 20, "period": 60}
+  }]},
+  "durable_objects": {"bindings": [{"name": "PURGE_OVERLAYS", "class_name": "PurgeOverlayRelay"}]},
+  "migrations": [{"tag": "cvnka-purge-relay-v1", "new_sqlite_classes": ["PurgeOverlayRelay"]}]
+}

@@ -2,5 +2,9 @@
 node_modules
 .wrangler
 .dev.vars
+.dev.vars.*
+!.dev.vars.example
+.private-guide/
+.env*
 /public
 .claude/settings.json
