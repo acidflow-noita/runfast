@@ -12,7 +12,7 @@ const rawBody = (await readFile(resolve(privateRoot, 'guide.md'), 'utf8')).trim(
 const imports=await preparePrivateImports(resolve(root,'../..'));
 const setupImport=imports['CVNKA-Purge'];
 const undoImport=imports['CVNKA-Purge-Undo'];
-const body = rawBody.replace('<!--SETUP_IMPORT-->', '```text\n' + setupImport + '\n```')
+const body = rawBody.replaceAll('<!--SETUP_IMPORT-->', '```text\n' + setupImport + '\n```')
     .replace('<!--UNDO_IMPORT-->', '```text\n' + undoImport + '\n```');
 doc.setupImport = setupImport;
 doc.undoImport = undoImport;
